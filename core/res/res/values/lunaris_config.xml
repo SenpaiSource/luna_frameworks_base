@@ -126,4 +126,7 @@
     <!-- Default ambient display (pulse) screen brightness, 1-255. Overrides the
          light sensor during pulses. -1 keeps the regular doze brightness behaviour. -->
     <integer name="config_screenBrightnessPulse">-1</integer>
+
+    <!-- Whether to use Richtap vibration -->
+    <bool name="config_usesRichtapVibration">false</bool>
 </resources>
