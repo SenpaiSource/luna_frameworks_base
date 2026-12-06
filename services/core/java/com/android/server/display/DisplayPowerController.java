@@ -1688,9 +1688,12 @@ final class DisplayPowerController implements AutomaticBrightnessController.Call
                         // slowly adapt to auto-brightness
                         // TODO(b/253226419): slowChange should be decided by
                         // strategy.updateBrightness
+                        final boolean fastRamp = mAutomaticBrightnessController != null
+                                && mAutomaticBrightnessController.hasFastRampRate();
                         slowChange = mAutomaticBrightnessStrategy.hasAppliedAutoBrightness()
                                 && !mAutomaticBrightnessStrategy
-                                .getAutoBrightnessAdjustmentChanged();
+                                .getAutoBrightnessAdjustmentChanged()
+                                && !fastRamp;
                         brightnessAdjustmentFlags =
                                 mAutomaticBrightnessStrategy
                                         .getAutoBrightnessAdjustmentReasonsFlags();
