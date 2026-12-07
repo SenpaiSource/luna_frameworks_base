@@ -38,6 +38,7 @@ import com.android.server.display.DisplayDeviceConfig;
 import com.android.server.display.brightness.strategy.AutoBrightnessFallbackStrategy;
 import com.android.server.display.brightness.strategy.AutomaticBrightnessStrategy2;
 import com.android.server.display.brightness.strategy.DisplayBrightnessStrategy;
+import com.android.server.display.brightness.strategy.DozeBrightnessStrategy;
 import com.android.server.display.feature.DisplayManagerFlags;
 
 import java.io.PrintWriter;
@@ -176,6 +177,11 @@ public final class DisplayBrightnessController {
             boolean isBedtimeModeWearEnabled) {
         DisplayBrightnessState state;
         synchronized (mLock) {
+            DozeBrightnessStrategy dozeStrategy =
+                    mDisplayBrightnessStrategySelector.getDozeBrightnessStrategy();
+            if (dozeStrategy != null && mAutomaticBrightnessController != null) {
+                dozeStrategy.setAmbientLux(mAutomaticBrightnessController.getValidAmbientLux());
+            }
             mDisplayBrightnessStrategy = mDisplayBrightnessStrategySelector.selectStrategy(
                     constructStrategySelectionRequest(displayPowerRequest, targetDisplayState,
                             displayOffloadSession, isBedtimeModeWearEnabled));
@@ -532,6 +538,23 @@ public final class DisplayBrightnessController {
         synchronized (mLock) {
             return mDisplayBrightnessStrategySelector.getDozeBrightnessStrategy()
                     .getManualDozeBrightness(getCurrentBrightness());
+        }
+    }
+
+    /**
+     * @return Ambient-lux tiered doze brightness from lux_aod.json, or fallback.
+     */
+    public float getTieredDozeBrightness(float defaultDozeBrightness) {
+        synchronized (mLock) {
+            DozeBrightnessStrategy dozeStrategy =
+                    mDisplayBrightnessStrategySelector.getDozeBrightnessStrategy();
+            if (dozeStrategy == null) {
+                return defaultDozeBrightness;
+            }
+            if (mAutomaticBrightnessController != null) {
+                dozeStrategy.setAmbientLux(mAutomaticBrightnessController.getValidAmbientLux());
+            }
+            return dozeStrategy.getTieredDozeBrightness(defaultDozeBrightness);
         }
     }
 
