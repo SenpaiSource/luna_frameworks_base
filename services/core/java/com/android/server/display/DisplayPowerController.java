@@ -1737,8 +1737,9 @@ final class DisplayPowerController implements AutomaticBrightnessController.Call
                 mTempBrightnessEvent.setFlags(
                         mTempBrightnessEvent.getFlags() | BrightnessEvent.FLAG_DOZE_SCALE);
             } else if (!mDisplayBrightnessController.isAllowAutoBrightnessWhileDozingConfig()) {
-                // Use default brightness when dozing unless overridden.
-                rawBrightnessState = mScreenBrightnessDozeConfig;
+                // Use ambient-lux tiered brightness when dozing unless overridden.
+                rawBrightnessState = mDisplayBrightnessController
+                        .getTieredDozeBrightness(mScreenBrightnessDozeConfig);
                 brightnessState = clampScreenBrightness(rawBrightnessState);
                 mBrightnessReasonTemp.setReason(BrightnessReason.REASON_DOZE_DEFAULT);
             }
