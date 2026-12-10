@@ -180,7 +180,7 @@ public final class DisplayBrightnessController {
             DozeBrightnessStrategy dozeStrategy =
                     mDisplayBrightnessStrategySelector.getDozeBrightnessStrategy();
             if (dozeStrategy != null && mAutomaticBrightnessController != null) {
-                dozeStrategy.setAmbientLux(mAutomaticBrightnessController.getValidAmbientLux());
+                dozeStrategy.setAmbientLux(mAutomaticBrightnessController.getDozeAmbientLux());
             }
             mDisplayBrightnessStrategy = mDisplayBrightnessStrategySelector.selectStrategy(
                     constructStrategySelectionRequest(displayPowerRequest, targetDisplayState,
@@ -552,7 +552,7 @@ public final class DisplayBrightnessController {
                 return defaultDozeBrightness;
             }
             if (mAutomaticBrightnessController != null) {
-                dozeStrategy.setAmbientLux(mAutomaticBrightnessController.getValidAmbientLux());
+                dozeStrategy.setAmbientLux(mAutomaticBrightnessController.getDozeAmbientLux());
             }
             return dozeStrategy.getTieredDozeBrightness(defaultDozeBrightness);
         }
